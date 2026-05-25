@@ -3,7 +3,6 @@ package org.petitparser.parser.combinators;
 import org.petitparser.context.Context;
 import org.petitparser.context.Result;
 import org.petitparser.parser.Parser;
-
 import java.util.Objects;
 
 /**
@@ -12,42 +11,35 @@ import java.util.Objects;
  */
 public class NotParser extends DelegateParser {
 
-  protected final String message;
+    protected final String message;
 
-  public NotParser(Parser delegate, String message) {
-    super(delegate);
-    this.message = Objects.requireNonNull(message, "Undefined message");
-  }
-
-  @Override
-  public Result parseOn(Context context) {
-    Result result = delegate.parseOn(context);
-    if (result.isFailure()) {
-      return context.success(null);
-    } else {
-      return context.failure(message);
+    public NotParser(Parser delegate, String message) {
+        super(delegate);
+        this.message = Objects.requireNonNull(message, "Undefined message");
     }
-  }
 
-  @Override
-  public int fastParseOn(String buffer, int position) {
-    int result = delegate.fastParseOn(buffer, position);
-    return result < 0 ? position : -1;
-  }
+    @Override
+    public Result parseOn(Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  protected boolean hasEqualProperties(Parser other) {
-    return super.hasEqualProperties(other) &&
-        Objects.equals(message, ((NotParser) other).message);
-  }
+    @Override
+    public int fastParseOn(String buffer, int position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public NotParser copy() {
-    return new NotParser(delegate, message);
-  }
+    @Override
+    protected boolean hasEqualProperties(Parser other) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return super.toString() + "[" + message + "]";
-  }
+    @Override
+    public NotParser copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

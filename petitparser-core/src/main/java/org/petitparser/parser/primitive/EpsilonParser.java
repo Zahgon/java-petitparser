@@ -9,18 +9,18 @@ import org.petitparser.parser.Parser;
  */
 public class EpsilonParser extends Parser {
 
-  @Override
-  public Result parseOn(Context context) {
-    return context.success(null);
-  }
+    @Override
+    public Result parseOn(Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int fastParseOn(String buffer, int position) {
-    return position;
-  }
+    @Override
+    public int fastParseOn(String buffer, int position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public EpsilonParser copy() {
-    return new EpsilonParser();
-  }
+    @Override
+    public EpsilonParser copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

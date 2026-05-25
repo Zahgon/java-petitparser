@@ -4,7 +4,6 @@ import org.petitparser.context.Context;
 import org.petitparser.context.Result;
 import org.petitparser.parser.Parser;
 import org.petitparser.parser.combinators.DelegateParser;
-
 import java.util.Objects;
 import java.util.function.Function;
 
@@ -14,31 +13,31 @@ import java.util.function.Function;
  */
 public class ContinuationParser extends DelegateParser {
 
-  @FunctionalInterface
-  public interface ContinuationHandler {
-    Result apply(Function<Context, Result> continuation, Context context);
-  }
+    @FunctionalInterface
+    public interface ContinuationHandler {
 
-  private final ContinuationHandler handler;
+        Result apply(Function<Context, Result> continuation, Context context);
+    }
 
-  public ContinuationParser(Parser delegate, ContinuationHandler handler) {
-    super(delegate);
-    this.handler = Objects.requireNonNull(handler, "Undefined handler");
-  }
+    private final ContinuationHandler handler;
 
-  @Override
-  public Result parseOn(Context context) {
-    return handler.apply(super::parseOn, context);
-  }
+    public ContinuationParser(Parser delegate, ContinuationHandler handler) {
+        super(delegate);
+        this.handler = Objects.requireNonNull(handler, "Undefined handler");
+    }
 
-  @Override
-  protected boolean hasEqualProperties(Parser other) {
-    return super.hasEqualProperties(other) &&
-        Objects.equals(handler, ((ContinuationParser) other).handler);
-  }
+    @Override
+    public Result parseOn(Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public ContinuationParser copy() {
-    return new ContinuationParser(delegate, handler);
-  }
+    @Override
+    protected boolean hasEqualProperties(Parser other) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public ContinuationParser copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

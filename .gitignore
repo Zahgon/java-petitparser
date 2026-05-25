@@ -10,3 +10,7 @@ bazel-out
 bazel-petitparser
 bazel-testlogs
 target/
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

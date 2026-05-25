@@ -5,30 +5,30 @@ package org.petitparser.context;
  */
 public class Failure extends Result {
 
-  private final String message;
+    private final String message;
 
-  public Failure(String buffer, int position, String message) {
-    super(buffer, position);
-    this.message = message;
-  }
+    public Failure(String buffer, int position, String message) {
+        super(buffer, position);
+        this.message = message;
+    }
 
-  @Override
-  public String getMessage() {
-    return message;
-  }
+    @Override
+    public String getMessage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public boolean isFailure() {
-    return true;
-  }
+    @Override
+    public boolean isFailure() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public <T> T get() {
-    throw new ParseError(this);
-  }
+    @Override
+    public <T> T get() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return super.toString() + ": " + message;
-  }
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

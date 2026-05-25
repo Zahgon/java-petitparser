@@ -3,7 +3,6 @@ package org.petitparser.parser.combinators;
 import org.petitparser.context.Context;
 import org.petitparser.context.Result;
 import org.petitparser.parser.Parser;
-
 import java.util.Objects;
 
 /**
@@ -11,36 +10,34 @@ import java.util.Objects;
  */
 public class EndOfInputParser extends Parser {
 
-  protected final String message;
+    protected final String message;
 
-  public EndOfInputParser(String message) {
-    this.message = Objects.requireNonNull(message, "Undefined message");
-  }
+    public EndOfInputParser(String message) {
+        this.message = Objects.requireNonNull(message, "Undefined message");
+    }
 
-  @Override
-  public Result parseOn(Context context) {
-    return context.getPosition() < context.getBuffer().length() ?
-        context.failure(message) : context.success(null);
-  }
+    @Override
+    public Result parseOn(Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int fastParseOn(String buffer, int position) {
-    return position < buffer.length() ? -1 : position;
-  }
+    @Override
+    public int fastParseOn(String buffer, int position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  protected boolean hasEqualProperties(Parser other) {
-    return super.hasEqualProperties(other) &&
-        Objects.equals(message, ((EndOfInputParser) other).message);
-  }
+    @Override
+    protected boolean hasEqualProperties(Parser other) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public EndOfInputParser copy() {
-    return new EndOfInputParser(message);
-  }
+    @Override
+    public EndOfInputParser copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return super.toString() + "[" + message + "]";
-  }
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

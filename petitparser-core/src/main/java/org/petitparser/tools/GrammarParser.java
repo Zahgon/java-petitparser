@@ -7,16 +7,16 @@ import org.petitparser.parser.combinators.DelegateParser;
  */
 public class GrammarParser extends DelegateParser {
 
-  public GrammarParser(GrammarDefinition definition) {
-    super(definition.build());
-  }
+    public GrammarParser(GrammarDefinition definition) {
+        super(definition.build());
+    }
 
-  public GrammarParser(GrammarDefinition definition, String name) {
-    super(definition.build(name));
-  }
+    public GrammarParser(GrammarDefinition definition, String name) {
+        super(definition.build(name));
+    }
 
-  @Override
-  public int fastParseOn(String buffer, int position) {
-    return delegate.fastParseOn(buffer, position);
-  }
+    @Override
+    public int fastParseOn(String buffer, int position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

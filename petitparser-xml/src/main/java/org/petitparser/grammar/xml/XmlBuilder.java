@@ -10,7 +10,6 @@ import org.petitparser.grammar.xml.ast.XmlName;
 import org.petitparser.grammar.xml.ast.XmlNode;
 import org.petitparser.grammar.xml.ast.XmlProcessing;
 import org.petitparser.grammar.xml.ast.XmlText;
-
 import java.util.Collection;
 
 /**
@@ -18,50 +17,48 @@ import java.util.Collection;
  */
 public class XmlBuilder implements XmlCallback<XmlName, XmlNode, XmlAttribute> {
 
-  @Override
-  public XmlNode createAttribute(XmlName name, String text) {
-    return new XmlAttribute(name, text);
-  }
+    @Override
+    public XmlNode createAttribute(XmlName name, String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public XmlNode createComment(String text) {
-    return new XmlComment(text);
-  }
+    @Override
+    public XmlNode createComment(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public XmlNode createCDATA(String text) {
-    return new XmlCdata(text);
-  }
+    @Override
+    public XmlNode createCDATA(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public XmlNode createDoctype(String text) {
-    return new XmlDoctype(text);
-  }
+    @Override
+    public XmlNode createDoctype(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public XmlNode createDocument(Collection<XmlNode> children) {
-    return new XmlDocument(children);
-  }
+    @Override
+    public XmlNode createDocument(Collection<XmlNode> children) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public XmlNode createElement(
-      XmlName name, Collection<XmlAttribute> attributes,
-      Collection<XmlNode> children) {
-    return new XmlElement(name, attributes, children);
-  }
+    @Override
+    public XmlNode createElement(XmlName name, Collection<XmlAttribute> attributes, Collection<XmlNode> children) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public XmlNode createProcessing(String target, String text) {
-    return new XmlProcessing(target, text);
-  }
+    @Override
+    public XmlNode createProcessing(String target, String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public XmlName createQualified(String name) {
-    return new XmlName(name);
-  }
+    @Override
+    public XmlName createQualified(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public XmlNode createText(String text) {
-    return new XmlText(text);
-  }
+    @Override
+    public XmlNode createText(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -10,41 +10,32 @@ import java.util.Objects;
  */
 public abstract class XmlParent extends XmlNode {
 
-  private final List<XmlNode> children;
+    private final List<XmlNode> children;
 
-  public XmlParent(Collection<XmlNode> children) {
-    this.children = new ArrayList<>(children);
-    for (XmlNode child : children) {
-      child.setParent(this);
+    public XmlParent(Collection<XmlNode> children) {
+        this.children = new ArrayList<>(children);
+        for (XmlNode child : children) {
+            child.setParent(this);
+        }
     }
-  }
 
-  @Override
-  public List<XmlNode> getChildren() {
-    return children;
-  }
-
-  @Override
-  public void writeTo(StringBuilder buffer) {
-    for (XmlNode node : getChildren()) {
-      node.writeTo(buffer);
+    @Override
+    public List<XmlNode> getChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  @Override
-  public boolean equals(Object obj) {
-    if (this == obj) {
-      return true;
+    @Override
+    public void writeTo(StringBuilder buffer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    if (obj == null || getClass() != obj.getClass()) {
-      return false;
-    }
-    XmlParent other = (XmlParent) obj;
-    return Objects.equals(children, other.children);
-  }
 
-  @Override
-  public int hashCode() {
-    return children.size();
-  }
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

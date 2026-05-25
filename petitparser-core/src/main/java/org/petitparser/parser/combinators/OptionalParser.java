@@ -3,7 +3,6 @@ package org.petitparser.parser.combinators;
 import org.petitparser.context.Context;
 import org.petitparser.context.Result;
 import org.petitparser.parser.Parser;
-
 import java.util.Objects;
 
 /**
@@ -11,37 +10,31 @@ import java.util.Objects;
  */
 public class OptionalParser extends DelegateParser {
 
-  protected final Object otherwise;
+    protected final Object otherwise;
 
-  public OptionalParser(Parser delegate, /*@Nullable*/ Object otherwise) {
-    super(delegate);
-    this.otherwise = otherwise;
-  }
-
-  @Override
-  public Result parseOn(Context context) {
-    Result result = delegate.parseOn(context);
-    if (result.isSuccess()) {
-      return result;
-    } else {
-      return context.success(otherwise);
+    public OptionalParser(Parser delegate, /*@Nullable*/
+    Object otherwise) {
+        super(delegate);
+        this.otherwise = otherwise;
     }
-  }
 
-  @Override
-  public int fastParseOn(String buffer, int position) {
-    int result = delegate.fastParseOn(buffer, position);
-    return result < 0 ? position : result;
-  }
+    @Override
+    public Result parseOn(Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  protected boolean hasEqualProperties(Parser other) {
-    return super.hasEqualProperties(other) &&
-        Objects.equals(otherwise, ((OptionalParser) other).otherwise);
-  }
+    @Override
+    public int fastParseOn(String buffer, int position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public OptionalParser copy() {
-    return new OptionalParser(delegate, otherwise);
-  }
+    @Override
+    protected boolean hasEqualProperties(Parser other) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public OptionalParser copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

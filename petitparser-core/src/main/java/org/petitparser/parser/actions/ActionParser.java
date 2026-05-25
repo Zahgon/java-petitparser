@@ -4,7 +4,6 @@ import org.petitparser.context.Context;
 import org.petitparser.context.Result;
 import org.petitparser.parser.Parser;
 import org.petitparser.parser.combinators.DelegateParser;
-
 import java.util.Objects;
 import java.util.function.Function;
 
@@ -17,47 +16,37 @@ import java.util.function.Function;
  */
 public class ActionParser<T, R> extends DelegateParser {
 
-  protected final Function<T, R> function;
-  protected final boolean hasSideEffects;
+    protected final Function<T, R> function;
 
-  public ActionParser(
-      Parser delegate, Function<T, R> function) {
-    this(delegate, function, false);
-  }
+    protected final boolean hasSideEffects;
 
-  public ActionParser(
-      Parser delegate, Function<T, R> function, boolean hasSideEffects) {
-    super(delegate);
-    this.function = Objects.requireNonNull(function, "Undefined function");
-    this.hasSideEffects = hasSideEffects;
-  }
-
-  @Override
-  public Result parseOn(Context context) {
-    Result result = delegate.parseOn(context);
-    if (result.isSuccess()) {
-      return result.success(function.apply(result.get()));
-    } else {
-      return result;
+    public ActionParser(Parser delegate, Function<T, R> function) {
+        this(delegate, function, false);
     }
-  }
 
-  @Override
-  public int fastParseOn(String buffer, int position) {
-    // If we know to have side-effects, we have to fall back to the slow mode.
-    return hasSideEffects ? super.fastParseOn(buffer, position) :
-        delegate.fastParseOn(buffer, position);
-  }
+    public ActionParser(Parser delegate, Function<T, R> function, boolean hasSideEffects) {
+        super(delegate);
+        this.function = Objects.requireNonNull(function, "Undefined function");
+        this.hasSideEffects = hasSideEffects;
+    }
 
-  @Override
-  protected boolean hasEqualProperties(Parser other) {
-    return super.hasEqualProperties(other) &&
-        Objects.equals(function, ((ActionParser<T, R>) other).function) &&
-        hasSideEffects == ((ActionParser<T, R>) other).hasSideEffects;
-  }
+    @Override
+    public Result parseOn(Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public ActionParser<T, R> copy() {
-    return new ActionParser<>(delegate, function, hasSideEffects);
-  }
+    @Override
+    public int fastParseOn(String buffer, int position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    protected boolean hasEqualProperties(Parser other) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public ActionParser<T, R> copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

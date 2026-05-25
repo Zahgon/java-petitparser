@@ -10,28 +10,22 @@ import org.petitparser.parser.Parser;
  */
 public class AndParser extends DelegateParser {
 
-  public AndParser(Parser delegate) {
-    super(delegate);
-  }
-
-  @Override
-  public Result parseOn(Context context) {
-    Result result = delegate.parseOn(context);
-    if (result.isSuccess()) {
-      return context.success(result.get());
-    } else {
-      return result;
+    public AndParser(Parser delegate) {
+        super(delegate);
     }
-  }
 
-  @Override
-  public int fastParseOn(String buffer, int position) {
-    int result = delegate.fastParseOn(buffer, position);
-    return result < 0 ? -1 : position;
-  }
+    @Override
+    public Result parseOn(Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public AndParser copy() {
-    return new AndParser(delegate);
-  }
+    @Override
+    public int fastParseOn(String buffer, int position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public AndParser copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

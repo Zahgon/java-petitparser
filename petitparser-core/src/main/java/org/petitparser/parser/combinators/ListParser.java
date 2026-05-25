@@ -1,7 +1,6 @@
 package org.petitparser.parser.combinators;
 
 import org.petitparser.parser.Parser;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -12,24 +11,19 @@ import java.util.Objects;
  */
 public abstract class ListParser extends Parser {
 
-  protected final Parser[] parsers;
+    protected final Parser[] parsers;
 
-  public ListParser(Parser... parsers) {
-    this.parsers = Objects.requireNonNull(parsers, "Undefined parser list");
-  }
-
-  @Override
-  public void replace(Parser source, Parser target) {
-    super.replace(source, target);
-    for (int i = 0; i < parsers.length; i++) {
-      if (parsers[i] == source) {
-        parsers[i] = target;
-      }
+    public ListParser(Parser... parsers) {
+        this.parsers = Objects.requireNonNull(parsers, "Undefined parser list");
     }
-  }
 
-  @Override
-  public List<Parser> getChildren() {
-    return Arrays.asList(parsers);
-  }
+    @Override
+    public void replace(Parser source, Parser target) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public List<Parser> getChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

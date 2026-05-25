@@ -1,7 +1,6 @@
 package org.petitparser.parser.repeating;
 
 import org.petitparser.parser.Parser;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -14,24 +13,20 @@ import java.util.Objects;
  */
 public abstract class LimitedRepeatingParser extends RepeatingParser {
 
-  protected Parser limit;
+    protected Parser limit;
 
-  public LimitedRepeatingParser(
-      Parser delegate, Parser limit, int min, int max) {
-    super(delegate, min, max);
-    this.limit = Objects.requireNonNull(limit, "Undefined limit parser");
-  }
-
-  @Override
-  public List<Parser> getChildren() {
-    return Arrays.asList(delegate, limit);
-  }
-
-  @Override
-  public void replace(Parser source, Parser target) {
-    super.replace(source, target);
-    if (limit == source) {
-      limit = target;
+    public LimitedRepeatingParser(Parser delegate, Parser limit, int min, int max) {
+        super(delegate, min, max);
+        this.limit = Objects.requireNonNull(limit, "Undefined limit parser");
     }
-  }
+
+    @Override
+    public List<Parser> getChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void replace(Parser source, Parser target) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

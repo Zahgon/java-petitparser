@@ -2,7 +2,6 @@ package org.petitparser.grammar.xml.ast;
 
 import org.petitparser.grammar.xml.XmlCharacterParser;
 import org.petitparser.grammar.xml.XmlDefinition;
-
 import java.util.Objects;
 
 /**
@@ -10,46 +9,35 @@ import java.util.Objects;
  */
 public class XmlAttribute extends XmlNode {
 
-  private final XmlName name;
-  private final String value;
+    private final XmlName name;
 
-  public XmlAttribute(XmlName name, String value) {
-    this.name = name;
-    this.value = value;
-  }
+    private final String value;
 
-  public XmlName getName() {
-    return name;
-  }
-
-  public String getValue() {
-    return value;
-  }
-
-  @Override
-  public void writeTo(StringBuilder buffer) {
-    name.writeTo(buffer);
-    buffer.append(XmlDefinition.EQUALS);
-    buffer.append(XmlDefinition.DOUBLE_QUOTE);
-    buffer.append(XmlCharacterParser.encodeXmlAttributeValue(value));
-    buffer.append(XmlDefinition.DOUBLE_QUOTE);
-  }
-
-  @Override
-  public boolean equals(Object obj) {
-    if (this == obj) {
-      return true;
+    public XmlAttribute(XmlName name, String value) {
+        this.name = name;
+        this.value = value;
     }
-    if (obj == null || getClass() != obj.getClass()) {
-      return false;
-    }
-    XmlAttribute other = (XmlAttribute) obj;
-    return Objects.equals(name, other.name) &&
-        Objects.equals(value, other.value);
-  }
 
-  @Override
-  public int hashCode() {
-    return Objects.hash(name, value);
-  }
+    public XmlName getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void writeTo(StringBuilder buffer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

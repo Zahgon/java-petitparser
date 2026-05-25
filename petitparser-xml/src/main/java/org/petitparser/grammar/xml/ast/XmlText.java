@@ -7,12 +7,12 @@ import org.petitparser.grammar.xml.XmlCharacterParser;
  */
 public class XmlText extends XmlData {
 
-  public XmlText(String data) {
-    super(data);
-  }
+    public XmlText(String data) {
+        super(data);
+    }
 
-  @Override
-  public void writeTo(StringBuilder buffer) {
-    buffer.append(XmlCharacterParser.encodeXmlText(getData()));
-  }
+    @Override
+    public void writeTo(StringBuilder buffer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

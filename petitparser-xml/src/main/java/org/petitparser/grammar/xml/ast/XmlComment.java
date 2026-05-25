@@ -7,14 +7,12 @@ import org.petitparser.grammar.xml.XmlDefinition;
  */
 public class XmlComment extends XmlData {
 
-  public XmlComment(String data) {
-    super(data);
-  }
+    public XmlComment(String data) {
+        super(data);
+    }
 
-  @Override
-  public void writeTo(StringBuilder buffer) {
-    buffer.append(XmlDefinition.OPEN_COMMENT);
-    buffer.append(getData());
-    buffer.append(XmlDefinition.CLOSE_COMMENT);
-  }
+    @Override
+    public void writeTo(StringBuilder buffer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

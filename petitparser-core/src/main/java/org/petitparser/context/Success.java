@@ -5,26 +5,26 @@ package org.petitparser.context;
  */
 public class Success extends Result {
 
-  private final Object result;
+    private final Object result;
 
-  public Success(String buffer, int position, Object result) {
-    super(buffer, position);
-    this.result = result;
-  }
+    public Success(String buffer, int position, Object result) {
+        super(buffer, position);
+        this.result = result;
+    }
 
-  @Override
-  public boolean isSuccess() {
-    return true;
-  }
+    @Override
+    public boolean isSuccess() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  @SuppressWarnings("unchecked")
-  public <T> T get() {
-    return (T) result;
-  }
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T> T get() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return super.toString() + ": " + result;
-  }
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

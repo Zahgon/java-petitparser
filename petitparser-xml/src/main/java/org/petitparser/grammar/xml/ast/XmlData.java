@@ -7,30 +7,23 @@ import java.util.Objects;
  */
 public abstract class XmlData extends XmlNode {
 
-  private final String data;
+    private final String data;
 
-  public XmlData(String data) {
-    this.data = data;
-  }
-
-  public String getData() {
-    return data;
-  }
-
-  @Override
-  public boolean equals(Object obj) {
-    if (this == obj) {
-      return true;
+    public XmlData(String data) {
+        this.data = data;
     }
-    if (obj == null || getClass() != obj.getClass()) {
-      return false;
-    }
-    XmlData other = (XmlData) obj;
-    return Objects.equals(data, other.data);
-  }
 
-  @Override
-  public int hashCode() {
-    return data.hashCode();
-  }
+    public String getData() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

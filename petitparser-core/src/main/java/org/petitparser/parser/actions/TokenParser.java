@@ -11,29 +11,22 @@ import org.petitparser.parser.combinators.DelegateParser;
  */
 public class TokenParser extends DelegateParser {
 
-  public TokenParser(Parser delegate) {
-    super(delegate);
-  }
-
-  @Override
-  public Result parseOn(Context context) {
-    Result result = delegate.parseOn(context);
-    if (result.isSuccess()) {
-      Token token = new Token(context.getBuffer(), context.getPosition(),
-          result.getPosition(), result.get());
-      return result.success(token);
-    } else {
-      return result;
+    public TokenParser(Parser delegate) {
+        super(delegate);
     }
-  }
 
-  @Override
-  public int fastParseOn(String buffer, int position) {
-    return delegate.fastParseOn(buffer, position);
-  }
+    @Override
+    public Result parseOn(Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public TokenParser copy() {
-    return new TokenParser(delegate);
-  }
+    @Override
+    public int fastParseOn(String buffer, int position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public TokenParser copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

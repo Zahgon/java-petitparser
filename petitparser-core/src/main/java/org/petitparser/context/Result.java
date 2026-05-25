@@ -5,35 +5,35 @@ package org.petitparser.context;
  */
 public abstract class Result extends Context {
 
-  public Result(String buffer, int position) {
-    super(buffer, position);
-  }
+    public Result(String buffer, int position) {
+        super(buffer, position);
+    }
 
-  /**
-   * Returns {@code true} if this result indicates a parse success.
-   */
-  public boolean isSuccess() {
-    return false;
-  }
+    /**
+     * Returns {@code true} if this result indicates a parse success.
+     */
+    public boolean isSuccess() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns {@code true} if this result indicates a parse failure.
-   */
-  public boolean isFailure() {
-    return false;
-  }
+    /**
+     * Returns {@code true} if this result indicates a parse failure.
+     */
+    public boolean isFailure() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns the result of this parse context.
-   *
-   * @param <T> The type of the parse result.
-   */
-  public abstract <T> T get();
+    /**
+     * Returns the result of this parse context.
+     *
+     * @param <T> The type of the parse result.
+     */
+    public abstract <T> T get();
 
-  /**
-   * Returns the message of this parse context, only set in case of failure.
-   */
-  public String getMessage() {
-    return null;
-  }
+    /**
+     * Returns the message of this parse context, only set in case of failure.
+     */
+    public String getMessage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
